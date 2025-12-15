@@ -36,7 +36,8 @@ body {
   background: linear-gradient(135deg, var(--bg1), var(--bg2));
   display: flex;
   justify-content: center;
-  align-items: center;
+  /* MOBILE FIX: Align content to start, not center, to prevent footer overlap */
+  align-items: flex-start;
   padding: 48px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
@@ -47,7 +48,9 @@ body {
 .desktop-frame {
   width: 1100px;
   max-width: 100%;
-  height: 700px;
+  /* MOBILE FIX: Removed fixed height for responsiveness */
+  height: auto;
+  min-height: 700px; /* Set a minimum height for desktop appearance */
   background: linear-gradient(
     180deg,
     var(--glass-highlight),
@@ -119,35 +122,106 @@ nav a.active {
   box-shadow: 0 10px 30px rgba(203, 67, 55, 0.35);
 }
 
-/* PAGE FADE */
-@keyframes frameFade {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+/* MAIN SCROLL CONTAINER */
+main {
+  padding: 40px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-  .desktop-frame {
-    height: auto;
-    grid-template-columns: 1fr;
-  }
-
-  aside {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-  }
-
-  nav a {
-    white-space: nowrap;
-  }
+/* --- CONTENT STYLING (Inside Main) --- */
+main h1 {
+  font-size: 36px;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
 }
+
+main h2 {
+  font-size: 28px;
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+main h3 {
+  font-size: 22px;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+main p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+/* --- LISTS (For Contact/Info) --- */
+main ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 24px;
+}
+
+main ul li {
+  font-size: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+main ul li::before {
+  content: "•"; /* Simple custom bullet point */
+  color: var(--accent);
+  font-size: 1.2em;
+}
+
+/* --- ANCHOR LINK STYLING (For Contact links) --- */
+main a:not(.button):not(nav a) {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s var(--ease);
+}
+
+main a:hover:not(.button):not(nav a) {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* ANCHOR OFFSET FIX */
+#apply {
+  scroll-margin-top: 40px;
+}
+
+/* STICKY CTA BAR */
+.sticky-cta {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sticky-cta p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
 /* BUTTON */
 .button {
   display: inline-block;
@@ -225,47 +299,95 @@ nav a.active {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(203, 67, 55, 0.2);
 }
-/* MAIN SCROLL CONTAINER */
-main {
-  padding: 40px;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+
+/* PAGE FADE */
+@keyframes frameFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-/* ANCHOR OFFSET FIX */
-#apply {
-  scroll-margin-top: 40px;
+/* ==================================== */
+/* RESPONSIVENESS              */
+/* ==================================== */
+
+/* Tablet and Smaller Desktop Fixes */
+@media (max-width: 1024px) {
+  .desktop-frame {
+    /* Main frame switches to vertical stack */
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+    min-height: auto;
+  }
+  
+  /* Sidebar switches to a horizontal, scrollable navigation bar */
+  aside {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+    padding: 20px; /* Reduced padding for mobile */
+    border-right: none; 
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Separator line */
+  }
+
+  /* Logo positioning for mobile */
+  .logo {
+    margin-bottom: 0;
+  }
+
+  /* Navigation links become horizontal and scrollable */
+  nav {
+    display: flex; 
+    overflow-x: auto; 
+    padding-bottom: 10px; 
+  }
+
+  nav a {
+    flex-shrink: 0; 
+    white-space: nowrap;
+    margin-bottom: 0; 
+    margin-right: 10px; 
+    padding: 10px 14px; 
+    font-size: 13px;
+  }
+
+  main {
+    padding: 30px 20px; /* Adjusted padding for main content */
+  }
 }
 
-/* STICKY CTA BAR */
-.sticky-cta {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  margin-bottom: 24px;
-  padding: 16px;
-  background: rgba(255,255,255,0.65);
-  backdrop-filter: blur(20px);
-  border-radius: 18px;
-  border: 1px solid rgba(255,255,255,0.4);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+/* Smaller Mobile Device Fixes (e.g., Smartphones) */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
 
-.sticky-cta p {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
+  /* Stack Sticky CTA Bar */
+  .sticky-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 15px;
+  }
 
-/* GLASS FORM */
-.glass-form {
-  margin-top: 40px;
-  padding: 32px;
-  max-width: 520px;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  border: 1px solid rgba(255,255,255,0.4);
+  .sticky-cta .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Adjust main content padding */
+  main {
+    padding: 20px 15px;
+  }
+
+  /* Adjust form padding */
+  .glass-form {
+    padding: 20px;
+    margin-top: 20px;
+  }
 }
